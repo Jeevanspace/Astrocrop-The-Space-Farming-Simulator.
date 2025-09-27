@@ -1,0 +1,137 @@
+/* Global styles */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, sans-serif;
+  background: radial-gradient(circle at top, #0a1426 0%, #050910 100%);
+  color: #eef;
+  line-height: 1.5;
+}
+
+/* Card styling */
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 0 20px rgba(0, 20, 60, 0.4);
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px rgba(0, 40, 80, 0.6);
+}
+
+/* make the 3D container pop */
+.card canvas {
+  border-radius: 10px;
+  display: block;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+
+/* Buttons */
+.btn {
+  background: linear-gradient(135deg, #2f67ff, #5c9dff);
+  border: none;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.15s ease;
+}
+.btn:hover {
+  background: linear-gradient(135deg, #467dff, #7ab8ff);
+  transform: translateY(-2px);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Inputs & selects */
+input, select {
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #23314a;
+  background: #0c1624;
+  color: #eef;
+  width: 100%;
+  transition: border-color 0.2s ease;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: #2f67ff;
+  box-shadow: 0 0 6px rgba(47, 103, 255, 0.6);
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+th, td {
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  text-align: left;
+}
+th {
+  background: rgba(255,255,255,0.05);
+  font-weight: 600;
+  color: #a8c4ff;
+}
+tr:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Particle background */
+.particle-bg {
+  position: relative;
+  overflow: hidden;
+}
+.particle-bg:before, .particle-bg:after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 0; bottom: 0;
+  background-repeat: repeat;
+  background-size: 120px 120px;
+  opacity: 0.05;
+  pointer-events: none;
+}
+.particle-bg:before {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  transform: translate3d(0,0,0);
+  animation: move1 25s linear infinite;
+}
+.particle-bg:after {
+  background-image: radial-gradient(circle, rgba(47, 103, 255, 0.06) 1px, transparent 1px);
+  transform: translate3d(0,0,0);
+  animation: move2 40s linear infinite;
+}
+
+@keyframes move1 {
+  from { transform: translateY(0); }
+  to { transform: translateY(-300px); }
+}
+@keyframes move2 {
+  from { transform: translateX(0); }
+  to { transform: translateX(-300px); }
+}
+
+/* Headings */
+h2, h3, h4 {
+  color: #a8c4ff;
+  margin-top: 0;
+  text-shadow: 0 0 6px rgba(47, 103, 255, 0.4);
+}
+
+/* optional: subtle vignette around app */
+body::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  left: 0; right: 0; top: 0; bottom: 0;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0) 40%, rgba(0,0,0,0.25) 100%);
+  mix-blend-mode: multiply;
+}
